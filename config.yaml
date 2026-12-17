@@ -1,0 +1,119 @@
+# =============================================================================
+# config.yaml - every numerical assumption of the PV + battery sizing tool.
+# Rule: no number in the code; each value below carries its source.
+# Prices are in the city's local currency (TND or EUR), at constant real value.
+# Last checked: December 2026.
+# =============================================================================
+
+project:
+  analysis_years: 25            # Cahier des charges: PV lifetime 25 years
+  data_dir: data
+  figures_dir: docs/figures
+  results_dir: results
+  reference_config:             # configuration used for the daily-profile figures (cahier, day 2)
+    pv_kwp: 3.0
+    bat_kwh: 5.0
+
+pvgis:
+  loss_pct: 14                  # PVGIS default system losses (JRC PVGIS user manual)
+
+# --- Battery model (cahier des charges, section Methodology) -----------------
+battery:
+  eta_charge: 0.95              # charge efficiency (assumption, typical Li-ion LFP)
+  eta_discharge: 0.95           # discharge efficiency -> round trip ~0.90
+  soc_min_frac: 0.10            # lower state-of-charge limit (fraction of nominal capacity)
+  soc_max_frac: 1.00            # upper state-of-charge limit
+  c_rate: 0.5                   # max charge/discharge power = 0.5 x capacity [kW per kWh]
+  soc_initial_frac: 0.10        # start of the year at minimum SOC (conservative)
+
+# --- Economics common to both cities ------------------------------------------
+economics:
+  discount_rate: 0.06           # real discount rate (cahier des charges hypothesis)
+  om_frac_of_capex: 0.01        # O&M = 1 % of investment per year (cahier des charges)
+  pv_degradation_per_year: 0.005  # 0.5 %/yr (cahier des charges; typical c-Si warranty)
+  battery_replacement_year: 12  # battery life 10-15 yr -> one replacement (cahier des charges)
+  battery_replacement_cost_frac: 1.0  # conservative: no future cost decline assumed
+  electricity_price_escalation: 0.0   # real terms: prices constant (varied in sensitivity)
+
+# --- Optimisation grid (cahier des charges, section 5) -------------------------
+optimizer:
+  pv_kwp_min: 0.0
+  pv_kwp_max: 10.0
+  pv_kwp_step: 0.5
+  bat_kwh_min: 0.0
+  bat_kwh_max: 20.0
+  bat_kwh_step: 1.0
+
+# --- Sensitivity analysis (F9): relative variations applied to the optimum ----
+sensitivity:
+  electricity_price: [-0.2, 0.2]
+  pv_cost: [-0.2, 0.2]
+  battery_cost: [-0.3, 0.3]
+  discount_rate_abs: [0.04, 0.08]
+  feed_in_tariff: [-1.0, 0.0]   # -100 %: no feed-in remuneration
+
+# --- Household load profile (F2) ------------------------------------------------
+load_profile:
+  # 24 hourly weights of a typical residential day (base + morning + evening peaks).
+  # Assumption shaped after the BDEW standard load profile H0 (Germany) - only
+  # the daily shape is used; values are normalised by the code.
+  hourly_shape: [0.55, 0.45, 0.40, 0.38, 0.38, 0.45, 0.70, 1.05, 1.10, 0.90,
+                 0.80, 0.80, 0.85, 0.85, 0.75, 0.70, 0.75, 0.95, 1.25, 1.50,
+                 1.55, 1.40, 1.10, 0.80]
+  seasonal_lighting_amplitude: 0.12   # +12 % in winter, -12 % in summer (assumption)
+
+# --- Cities ---------------------------------------------------------------------
+cities:
+  nabeul:
+    label: "Nabeul (TN)"
+    lat: 36.45
+    lon: 10.73
+    utc_offset_h: 1                 # Tunisia: UTC+1, no daylight saving
+    currency: TND
+    eur_rate: 3.3506                # TND per EUR, BCT average daily rate 3 Dec 2026
+    annual_load_kwh: 4000           # cahier des charges starting hypothesis
+    cooling:
+      share_of_annual: 0.20         # assumption: AC share of a 4,000 kWh home; to verify (ANME surveys)
+      setpoint_c: 26.0              # cooling starts when outdoor T > 26 C (assumption)
+      active_hours: [11, 23]        # AC used from 11:00 to 23:00 (assumption)
+    tariff:
+      type: steg_net_metering
+      # STEG low-voltage domestic tariff, in force since 1 May 2022 (> 2 kVA).
+      # The price of the tier reached by the MONTHLY AVERAGE applies to ALL kWh.
+      # Source: STEG schedule as reported by tunisie-electricite.com/tarifs
+      # (checked Oct 2026) and smart-z.tn simulator.
+      tier_limits_kwh_per_month: [200, 300, 500]
+      tier_prices_per_kwh: [0.176, 0.218, 0.341, 0.414]   # TND/kWh, excl. VAT
+      vat_low: 0.07                 # VAT if monthly average <= 300 kWh
+      vat_high: 0.13                # VAT above 300 kWh/month
+      vat_threshold_kwh_per_month: 300
+      levies_per_kwh: 0.010         # CL 5 + FTE 5 millimes/kWh (no VAT)
+      billing_period_months: 2      # bimonthly STEG bills
+      # Net metering (Prosol Elec contract, STEG): surplus kWh are carried to
+      # the next billing cycle, never paid. Source: STEG "Contrat d'achat de
+      # l'excédent ... basse tension" and GIZ/energypedia "Cadre réglementaire".
+    costs:
+      pv_per_kwp: 3333              # TND/kWp: 3 kWp turnkey ~10,000 TND (CONECT, Radio Nationale, 23 Jul 2026)
+      battery_per_kwh: 1500         # TND/kWh, UNCERTAIN: battery alone ~900 TND/kWh; full storage add-on ~2,000 TND/kWh (CONECT, Jul 2026)
+    emission_factor_kg_per_kwh: 0.467  # Tunisia 2024, lifecycle (Ember via lowcarbonpower.org)
+
+  munich:
+    label: "Munich (DE)"
+    lat: 48.14
+    lon: 11.58
+    utc_offset_h: 1                 # CET standard time
+    currency: EUR
+    eur_rate: 1.0
+    annual_load_kwh: 4000           # same home for a fair comparison
+    cooling:
+      share_of_annual: 0.0          # residential AC negligible in Germany (assumption)
+      setpoint_c: 26.0
+      active_hours: [11, 23]
+    tariff:
+      type: flat_feed_in
+      price_per_kwh: 0.3869         # EUR/kWh incl. taxes, Germany 2nd half 2025 (Eurostat, nrg_pc_204, band DC)
+      feed_in_per_kwh: 0.0770       # EUR/kWh, EEG partial feed-in <= 10 kWp, commissioning Aug 2026-Jan 2027 (Bundesnetzagentur)
+    costs:
+      pv_per_kwp: 1300              # EUR/kWp turnkey rooftop, 2026 range 1,000-1,400 (leospardo.de; Finanztip cap 1,500-1,600)
+      battery_per_kwh: 500          # EUR/kWh installed, 2026 range 350-700 (Anker/ADAC; Finanztip rule of thumb <= 500)
+    emission_factor_kg_per_kwh: 0.344  # German consumption mix 2025 estimate (Umweltbundesamt)

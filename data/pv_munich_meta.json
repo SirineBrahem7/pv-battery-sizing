@@ -1,0 +1,40 @@
+{
+  "city": "munich",
+  "lat": 48.14,
+  "lon": 11.58,
+  "loss_pct": 14,
+  "utc_offset_h": 1,
+  "slope_deg": 39,
+  "azimuth_deg": 0,
+  "radiation_db": "PVGIS-SARAH3",
+  "years_available": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "representative_year": 2008,
+  "annual_kwh_per_kwp_selected_year": 1120.23,
+  "annual_kwh_per_kwp_mean_all_years": 1122.92,
+  "annual_kwh_per_kwp_profile_8760": 1119.55,
+  "pvcalc_check": {
+    "pvcalc_E_y_kwh_per_kwp": 1140.74,
+    "seriescalc_mean_kwh_per_kwp": 1122.92,
+    "relative_gap_pct": -1.562
+  }
+}
