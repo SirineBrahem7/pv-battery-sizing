@@ -2,7 +2,7 @@
 
 Open-source Python tool that simulates a home's **PV production, consumption, battery and grid exchanges hour by hour over a full year (8,760 h)**, then finds the PV power / battery capacity that maximises the **net present value (NPV)** — and compares **Nabeul (Tunisia)** with **Munich (Germany)**.
 
-**Live app:** _[Streamlit link — to add after deployment]_ · **Author:** Sirine Brahem, Energy Engineer (ENIM, Tunisia)
+**Live app:** [pv-battery-sizing-sirine.streamlit.app](https://pv-battery-sizing-sirine.streamlit.app) · **Author:** Sirine Brahem, Energy Engineer (ENIM, Tunisia)
 
 ## Key findings
 - **Nabeul: 2.5 kWp, no battery.** Under STEG net metering, surplus kWh are carried to the next bill, so the grid acts as a free battery and storage only adds cost.

@@ -4,7 +4,7 @@
 **PV + Battery Sizing Tool for Residential Buildings – Tunisia vs Europe** (Dec 2026) – Open-source Python tool
 - Built an hourly (8,760 h) PV–battery–grid simulation using EU JRC PVGIS data for Nabeul (TN) and Munich (DE), validated against PVGIS (energy balance error < 1e-11 kWh).
 - Modelled real tariff rules (STEG tiered net metering vs German EEG feed-in) and optimised PV/battery sizing over 441 configurations per city by NPV and LCOE; Nabeul optimum 2.5 kWp + 0 kWh (payback 7.2 yr, 1.9 t CO₂/yr avoided), Munich optimum 5 kWp + 5 kWh (68 % self-sufficiency, payback 7.7 yr).
-- Deployed an interactive Streamlit web app. Python, pandas, Plotly, Streamlit, pytest, Git. [GitHub link]
+- Deployed an interactive Streamlit web app. Python, pandas, Plotly, Streamlit, pytest, Git. https://github.com/SirineBrahem7/pv-battery-sizing
 
 ## Post LinkedIn (à adapter)
 How much solar + storage does a home really need — and does the answer change between the Mediterranean and Central Europe? ☀️🔋
@@ -16,7 +16,7 @@ Key findings for a 4,000 kWh/yr home:
 • Munich 🇩🇪: 5 kWp + 5 kWh → 68 % self-sufficiency, payback ≈ 8 years
 • The surprise: in Tunisia, net metering makes the grid a "free battery" — so the best battery is… no battery. Regulation shapes the optimal design as much as the sun.
 
-Try the app: [link] | Code: [GitHub]
+Try the app: https://pv-battery-sizing-sirine.streamlit.app | Code: https://github.com/SirineBrahem7/pv-battery-sizing
 Next step: pursuing a master's in sustainable energy systems in Europe.
 #EnergyTransition #SolarEnergy #EnergyStorage #Python #Tunisia
 
